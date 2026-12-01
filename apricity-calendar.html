@@ -69,7 +69,7 @@
   /* ---------- hero (photo backdrop behind the header) ---------- */
   .apj-hero{
     position:relative;border-radius:18px;overflow:hidden;
-    padding:40px 44px 18px;margin-bottom:34px;isolation:isolate;
+    padding:26px 44px 18px;margin-bottom:34px;isolation:isolate;
     aspect-ratio:1034/580;display:flex;flex-direction:column;
     background:#0b1340 url('images/calendar-hero.jpg') center/cover no-repeat;
   }
@@ -79,19 +79,19 @@
   }
   .apj-hero .apj-back,
   .apj-hero .apj-head{position:relative;z-index:1;}
-  .apj-hero .apj-back{color:#fff;}
+  .apj-hero .apj-back{color:#fff;margin-bottom:8px;}
   .apj-hero .apj-head{display:flex;flex-direction:column;flex:1;}
   .apj-hero .cal-stats b{color:#fff;}
   .apj-hero .cal-stats{color:rgba(255,255,255,.75);}
 
   /* ---------- header ---------- */
   .apj-head{width:100%;margin-bottom:0;}
-  .apj-title{display:block;margin:4px 0 0;}
+  .apj-title{display:block;margin:0;}
   .apj-title img{display:block;width:100%;max-width:640px;height:auto;margin:0 auto;}
   .cal-stats{
     display:grid;grid-template-columns:repeat(3,auto);column-gap:26px;row-gap:8px;
     margin-top:auto;padding-top:14px;font-size:11px;line-height:18px;letter-spacing:.8px;text-transform:uppercase;
-    justify-content:start;
+    justify-content:center;
   }
   .cal-stats b{font-weight:500;font-size:16px;letter-spacing:0;color:#20242c;margin-right:5px;}
 
@@ -158,7 +158,7 @@
   /* ---------- tablet ---------- */
   @media (max-width:1024px){
     .apj{padding:100px 0 80px;}
-    .apj-hero{padding:32px 36px 14px;}
+    .apj-hero{padding:20px 36px 14px;}
     .cal-stats{column-gap:16px;row-gap:5px;font-size:10px;padding-top:8px;}
     .cal-stats b{font-size:14px;margin-right:4px;}
   }
@@ -168,7 +168,7 @@
     .apj{padding:80px 0 60px;}
     .apj-container{padding:0 20px;}
     .cal-label{min-width:100%;}
-    .apj-hero{padding:22px 18px 10px;border-radius:14px;aspect-ratio:auto;min-height:560px;}
+    .apj-hero{padding:16px 18px 10px;border-radius:14px;aspect-ratio:auto;min-height:560px;}
     .cal-stats{grid-template-columns:repeat(3,auto);column-gap:10px;row-gap:5px;font-size:9px;padding-top:6px;}
     .cal-stats b{font-size:13px;margin-right:3px;}
   }
