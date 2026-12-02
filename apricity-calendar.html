@@ -81,21 +81,11 @@
   .apj-hero .apj-back{
     position:absolute;z-index:1;top:26px;left:44px;margin:0;color:#fff;
   }
-  .apj-hero .cal-stats{
-    position:absolute;z-index:1;left:44px;top:calc(80.69% - 9px);
-    color:rgba(255,255,255,.75);
-  }
-  .apj-hero .cal-stats b{color:#fff;}
 
   /* ---------- header ---------- */
   .apj-head{width:100%;margin-bottom:0;pointer-events:none;}
   .apj-title{display:block;margin:6px 0 0;}
   .apj-title img{display:block;width:100%;max-width:484px;height:auto;margin:0 auto;}
-  .cal-stats{
-    display:grid;grid-template-columns:repeat(3,auto);column-gap:26px;row-gap:8px;
-    font-size:11px;line-height:18px;letter-spacing:.8px;text-transform:uppercase;
-  }
-  .cal-stats b{font-weight:500;font-size:16px;letter-spacing:0;color:#20242c;margin-right:5px;}
 
   /* ---------- filters ---------- */
   .cal-toolbar{display:grid;gap:12px;padding:26px 0;border-top:1px solid var(--apj-hairline);border-bottom:1px solid var(--apj-hairline);margin-bottom:30px;}
@@ -162,10 +152,7 @@
     .apj{padding:100px 0 80px;}
     .apj-hero{padding:14px 36px 10px;}
     .apj-hero .apj-back{top:14px;left:36px;}
-    .apj-hero .cal-stats{left:36px;}
     .apj-title img{max-width:330px;}
-    .cal-stats{column-gap:8px;row-gap:4px;font-size:8px;}
-    .cal-stats b{font-size:12px;margin-right:3px;}
   }
 
   /* ---------- mobile (xs variant) ---------- */
@@ -175,10 +162,7 @@
     .cal-label{min-width:100%;}
     .apj-hero{padding:16px 18px 10px;border-radius:14px;aspect-ratio:auto;min-height:560px;}
     .apj-hero .apj-back{top:16px;left:18px;}
-    .apj-hero .cal-stats{left:calc(50% + 4px);top:auto;bottom:10px;width:max-content;transform:translateX(-50%);}
     .apj-head{margin-top:38px;}
-    .cal-stats{grid-template-columns:repeat(3,auto);column-gap:6px;row-gap:4px;font-size:7px;justify-content:center;}
-    .cal-stats b{font-size:10px;margin-right:2px;}
   }
 </style>
 </head>
@@ -194,8 +178,6 @@
         <div class="apj-head">
           <h1 class="apj-title"><img src="images/calendar-title.png" alt="Experience Catalogue 2026–27" width="1357" height="103"></h1>
         </div>
-
-        <div class="cal-stats" id="stats"></div>
       </div>
 
       <div class="cal-toolbar">
@@ -356,17 +338,6 @@
       '</tr>';
     });
     tb.innerHTML = html;
-
-    var count = function (f) { return E.filter(f).length; };
-    var up = count(apricityIsUpcoming);
-    $('stats').innerHTML =
-      '<span><b>' + rows.length + '</b> shown</span>' +
-      '<span><b>' + up + '</b> upcoming</span>' +
-      '<span><b>' + (E.length - up) + '</b> past</span>' +
-      '<span><b>' + E.length + '</b> total</span>' +
-      '<span><b>' + count(function (e) { return e.status === 'confirmed'; }) + '</b> confirmed</span>' +
-      '<span><b>' + count(function (e) { return e.status === 'date_tbc'; }) + '</b> date TBC</span>' +
-      '<span><b>' + count(function (e) { return e.status === 'on_request'; }) + '</b> on request</span>';
   }
   render();
 </script>
