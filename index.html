@@ -55,6 +55,8 @@
     .nav-links a { color: var(--white); text-decoration: none; transition: opacity var(--ease); font-family: 'Geologica', sans-serif; font-weight: 300; letter-spacing: 0.3px; text-transform: uppercase; }
     .nav-links a:hover { opacity: .5; }
     .nav-cta { border: 1px solid var(--white); border-radius: 100px; padding: 9px 18px; }
+    .nav-toggle { display: none; background: none; border: none; padding: 8px; margin: -8px; cursor: pointer; flex-direction: column; justify-content: center; gap: 5px; }
+    .nav-toggle span { display: block; width: 22px; height: 2px; background: var(--white); }
     .hero { position: relative; min-height: max(100vh, 760px); padding: 84px 32px 64px; display: grid; place-items: end center; overflow: hidden; background: #23272b; color: var(--white); }
     .hero::after { position: absolute; inset: 0; z-index: 1; background: rgba(20, 14, 10, .38); content: ''; }
     /* the logo is drawn in the middle of the video: the frame sits high so the copy fits under it */
@@ -142,7 +144,7 @@
     .footer-logo { display: flex; justify-content: center; align-items: start; }
     .footer-logo img { width: 270px; height: auto; }
     @media (max-width: 900px) { .journey-grid { --cols: 3; row-gap: 40px; } .journeys .section-head { gap: 6%; } .contact-layout { gap: 8%; } .instagram-grid { grid-template-columns: repeat(3, 1fr); row-gap: 12px; } }
-    @media (max-width: 650px) { .shell { width: min(100% - 40px, 500px); } .nav { width: calc(100% - 40px); height: auto; min-height: 72px; padding: 14px 0; } .nav-links { width: 100%; justify-content: center; flex-wrap: wrap; gap: 14px 18px; font-size: 12px; } .nav-links a { white-space: nowrap; } .nav-cta { padding: 8px 14px; } .hero { min-height: max(100svh, 680px); padding: 120px 20px 40px; } .hero-bg { top: -30%; height: 130%; } .hero-copy { font-size: 14px; } .about-section { padding: 72px 0 40px; } .journeys { padding: 40px 0 80px; } .journeys .section-head { display: block; text-align: center; } .journeys .section-intro { margin: 23px auto 0; } .journeys-video { margin-bottom: 56px; } .card-section { padding: 16px 0 80px; } .card-section-inner { gap: 0; } .card-section-media { width: 100%; margin: 0 auto 28px; } .card-section-copy p { font-size: 16px; } .contact-section { padding: 82px 0 82px; } .instagram-section { padding-bottom: 82px; } .section-head { display: block; } .section-intro { margin-top: 23px; } .journey-grid { --cols: 2; gap: 32px 16px; } .card-meta { padding-top: 12px; } .card-meta h3 { font-size: 16px; } .arrow { font-size: 15px; } .card-text { font-size: 13px; line-height: 1.5; } .about-copy { font-size: 16px; } .contact-layout { grid-template-columns: 1fr; gap: 45px; } .contact-details { gap: 24px; } .contact-detail a { font-size: 18px; } .instagram-head { display: block; margin-bottom: 30px; } .instagram-link { display: inline-block; margin-top: 25px; } .instagram-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } footer { padding: 55px 0 42px; } .footer-grid { grid-template-columns: 1fr; gap: 38px; min-height: 0; } .footer-links { gap: 14px; } .footer-logo { justify-content: flex-start; } .footer-logo img { width: 230px; } }
+    @media (max-width: 650px) { .shell { width: min(100% - 40px, 500px); } .nav { width: calc(100% - 40px); height: auto; min-height: 56px; padding: 14px 0; justify-content: space-between; } .nav-toggle { display: flex; } .nav-links { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; align-items: flex-start; gap: 16px; background: rgba(15, 17, 20, .97); padding: 22px 24px 28px; font-size: 13px; } .nav.nav-open .nav-links { display: flex; } .nav-links a { white-space: nowrap; } .nav-cta { padding: 8px 14px; align-self: flex-start; } .hero { min-height: max(100svh, 680px); padding: 120px 20px 40px; } .hero-bg { top: -30%; height: 130%; } .hero-copy { font-size: 14px; } .about-section { padding: 72px 0 40px; } .journeys { padding: 40px 0 80px; } .journeys .section-head { display: block; text-align: center; } .journeys .section-intro { margin: 23px auto 0; } .journeys-video { margin-bottom: 56px; } .card-section { padding: 16px 0 80px; } .card-section-inner { gap: 0; } .card-section-media { width: 100%; margin: 0 auto 28px; } .card-section-copy p { font-size: 16px; } .contact-section { padding: 82px 0 82px; } .instagram-section { padding-bottom: 82px; } .section-head { display: block; } .section-intro { margin-top: 23px; } .journey-grid { --cols: 2; gap: 32px 16px; } .card-meta { padding-top: 12px; } .card-meta h3 { font-size: 16px; } .arrow { font-size: 15px; } .card-text { font-size: 13px; line-height: 1.5; } .about-copy { font-size: 16px; } .contact-layout { grid-template-columns: 1fr; gap: 45px; } .contact-details { gap: 24px; } .contact-detail a { font-size: 18px; } .instagram-head { display: block; margin-bottom: 30px; } .instagram-link { display: inline-block; margin-top: 25px; } .instagram-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } footer { padding: 55px 0 42px; } .footer-grid { grid-template-columns: 1fr; gap: 38px; min-height: 0; } .footer-links { gap: 14px; } .footer-logo { justify-content: flex-start; } .footer-logo img { width: 230px; } }
       @media (max-width: 650px) {
       }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
@@ -150,7 +152,10 @@
 </head>
 <body>
   <header class="shell nav">
-    <nav class="nav-links" aria-label="Main navigation">
+    <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="main-nav">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="nav-links" id="main-nav" aria-label="Main navigation">
       <a href="#about-us">about us</a>
       <a href="#journeys">our journeys</a>
       <a href="apricity-calendar.html">calendar</a>
@@ -328,6 +333,21 @@
     </div>
   </div>
   <script>
+    // mobile hamburger menu: toggle the dropdown and close it after a link is tapped
+    var navHeader = document.querySelector('.nav');
+    var navToggle = document.querySelector('.nav-toggle');
+    if (navHeader && navToggle) {
+      navToggle.addEventListener('click', function () {
+        var isOpen = navHeader.classList.toggle('nav-open');
+        navToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+      });
+      document.querySelectorAll('.nav-links a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          navHeader.classList.remove('nav-open');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
+      });
+    }
     document.querySelectorAll('[data-cookie-settings]').forEach(function (link) {
       link.addEventListener('click', function (event) {
         event.preventDefault();
